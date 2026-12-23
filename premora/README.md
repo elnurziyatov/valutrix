@@ -2,6 +2,9 @@
 
 **Premium Experience, Without Limits.**
 
+> PREMORA now has its own repository: <https://github.com/elnurziyatov/premora>. This copy stays until the
+> Railway service is pointed at it.
+
 PREMORA is a Telegram digital marketplace: a bot plus a **Telegram Mini App** shop. It sells Telegram
 Premium, Telegram Stars and Telegram Gifts, priced in **Uzbek so'm (UZS)** and paid from an in-app
 wallet that is topped up by Click QR, card transfer, Payme or Click. It works together with the owner's **Birthday** bot:
@@ -84,7 +87,7 @@ payment**.
 ## Quick start (Docker)
 
 ```bash
-cp .env.example .env        # fill in BOT_TOKEN, BOT_USERNAME, ADMIN_USER_IDS
+# create .env first: BOT_TOKEN, BOT_USERNAME and ADMIN_USER_IDS are required, see Configuration
 ```
 
 ```bash
@@ -120,7 +123,7 @@ pip install -r requirements-dev.txt
 ```
 
 ```bash
-cp .env.example .env   # set DATABASE_URL to your local database
+# create .env: the required variables plus DATABASE_URL of your local database
 ```
 
 ```bash
@@ -139,7 +142,8 @@ Without `WEBHOOK_BASE_URL` the bot uses long polling, so it runs on a laptop wit
 
 ## Configuration
 
-Every setting is an environment variable; see [`.env.example`](.env.example). The important ones:
+Every setting is an environment variable, read from the environment or from `.env` (git-ignored, never
+commit it):
 
 | Variable | Required | Description |
 |---|---|---|
@@ -150,6 +154,13 @@ Every setting is an environment variable; see [`.env.example`](.env.example). Th
 | `REDIS_URL` | recommended | FSM storage and shared rate limits. Without it, both are kept in memory. |
 | `SUPPORT_USERNAME` | – | Public support contact (it can also be changed in `/admin → ⚙️ Settings`). |
 | `WEBHOOK_BASE_URL`, `WEBHOOK_SECRET` | – | Enable webhook mode (`WEBHOOK_SECRET` is checked on every request). |
+| `ENVIRONMENT`, `LOG_LEVEL`, `LOG_JSON` | – | `development`, `INFO`, `true` by default. |
+| `PORT` | – | Web server port (default 8080). |
+| `WEBHOOK_PATH` | – | Default `/telegram/webhook`. |
+| `PARTNER_API_ENABLED`, `PARTNER_API_RATE_LIMIT_PER_MINUTE` | – | Partner API switch and its limit (default 120). |
+| `DEFAULT_LANGUAGE` | – | `en`, `uz` or `ru` (default `en`). |
+| `MAX_OPEN_ORDERS_PER_USER` | – | Default 5. |
+| `RATE_LIMIT_UPDATES`, `RATE_LIMIT_WINDOW_SECONDS` | – | Flood control: 6 updates in 3 seconds by default. |
 | `ORDER_EXPIRY_MINUTES` | – | Unpaid orders are cancelled after this many minutes (default 30). |
 | `WEBAPP_URL` | ✅ for the shop | Public URL of the Mini App, e.g. `https://premora.up.railway.app/app/`. |
 | `WEBAPP_DIST_DIR` | – | Where the built frontend lives (default `webapp/dist`). |
