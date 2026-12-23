@@ -6,15 +6,15 @@ export const profile = {
   first: 'Elnur',
   last: 'Ziyatov',
   handle: 'elnur',
-  role: 'Python Backend Developer',
+  role: 'Python Backend Engineer',
   location: 'Uzbekistan · UTC+5',
   email: 'elnurbekziyatov8900@gmail.com',
   phone: '+998773743212',
   phoneDisplay: '+998 77 374 32 12',
   telegram: 'https://t.me/americanuzbek',
   telegramHandle: '@americanuzbek',
-  github: 'https://github.com/elnurbekziyatov8900-create',
-  githubHandle: 'elnurbekziyatov8900-create',
+  github: 'https://github.com/elnurziyatov',
+  githubHandle: 'elnurziyatov',
   linkedin: 'https://www.linkedin.com/in/elnur-ziyatov-394b95419',
   university: 'PDP University',
   program: 'Software Development & Programming',
@@ -140,6 +140,24 @@ export const projects: Project[] = [
     repo: gh('Birthday-Reminder-bot'),
   },
   {
+    slug: 'premora',
+    name: 'PREMORA',
+    kind: 'Telegram Mini App shop',
+    status: 'in progress',
+    year: '2026',
+    summary:
+      'A Telegram shop for Premium, Stars and gifts: an aiogram bot with a React Mini App, a wallet in so’m and top-ups through Payme and Click.',
+    built: [
+      'Wallet with an append-only ledger; every top-up is credited exactly once',
+      'Row locks always taken in one order, to keep money operations free of deadlocks',
+      'Orders move through a single state machine',
+      'Mini App sign-in verified on the server from Telegram initData',
+      '220 tests against a real PostgreSQL database, type-checked with mypy',
+    ],
+    stack: ['Python', 'aiogram', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Redis', 'Pydantic', 'React', 'TypeScript', 'Docker Compose'],
+    repo: gh('premora'),
+  },
+  {
     slug: 'ziyo-ai-bot',
     name: 'ZIYO AI Bot',
     kind: 'AI assistant',
@@ -227,13 +245,13 @@ export const projects: Project[] = [
 
 // Real HEAD commits of my public repositories, newest first.
 export const history = [
-  { sha: 'ba0e935', date: 'Nov 2026', repo: 'Birthday-Reminder-bot', msg: 'family birthday assistant — multi-group schedules, daily greetings', tag: 'HEAD -> main' },
+  { sha: 'ccb7c63', date: 'Dec 2026', repo: 'premora', msg: 'Telegram Mini App shop — wallet, Payme and Click top-ups', tag: 'HEAD -> main' },
+  { sha: 'ba0e935', date: 'Nov 2026', repo: 'Birthday-Reminder-bot', msg: 'family birthday assistant — multi-group schedules, daily greetings' },
   { sha: 'dd2d161', date: 'Oct 2026', repo: 'valutrix', msg: 'this site' },
   { sha: '2bebfa0', date: 'Jun 2026', repo: 'texstyle-portal', msg: 'B2B portal on EC2 — Nginx, pm2, deploy via GitHub Actions' },
   { sha: 'abf2608', date: 'Jun 2026', repo: 'texstyle-website', msg: 'company website, Dockerised, CI deploy' },
   { sha: '5f0864d', date: 'Jun 2026', repo: 'messenger-app', msg: 'real-time messenger — Socket.IO, JWT refresh, media' },
-  { sha: '796ff9e', date: 'May 2026', repo: 'chat-app', msg: 'first Node.js chat app' },
-  { sha: 'e34b344', date: 'Nov 2025', repo: 'menborkumusicbot', msg: 'first Telegram bot — music search, Dockerised', tag: 'root' },
+  { sha: '796ff9e', date: 'May 2026', repo: 'chat-app', msg: 'first Node.js chat app', tag: 'root' },
 ];
 
 // Plain-language résumé shown at /cv — first person, written for readers who don't code.
